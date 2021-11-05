@@ -20,7 +20,7 @@ public class MainActivity extends AppCompatActivity {
     private FragmentTransaction ft;
     private LiveFragment frag1;
     private HomeFragment frag2;
-    private org.techtown.unid.MypageFragment frag3;
+    private com.example.hackathon.MypageFragment frag3;
 
 
     @Override
@@ -48,7 +48,7 @@ public class MainActivity extends AppCompatActivity {
         });
         frag1 = new LiveFragment();
         frag2 = new HomeFragment();
-        frag3 = new org.techtown.unid.MypageFragment();
+        frag3 = new com.example.hackathon.MypageFragment();
         setFrag(0);
 
     }
