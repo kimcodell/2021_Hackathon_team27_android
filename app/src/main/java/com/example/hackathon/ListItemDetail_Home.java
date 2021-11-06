@@ -3,17 +3,27 @@ package com.example.hackathon;
 public class ListItemDetail_Home {
 
     public String companyName;
-    public String groupPeople;
-    public ListItemDetail_Home(String groupTittle, String groupPeople) {
-        this.companyName = groupTittle;
-        this.groupPeople = groupPeople;
+    public String jobField;
+    public String info;
+    public String date;
+
+    public ListItemDetail_Home(String companyName,String jobField, String info, String date) {
+        this.companyName = companyName;
+        this.jobField = jobField;
+        this.info = info;
+        this.date = date;
     }
 
-    public String getGroupTittle() {
+    public String getCompanyName() {
         return companyName;
     }
-
-    public String getGroupPeople() {
-        return groupPeople;
+    public String getJobField() {
+        return jobField;
+    }
+    public String getInfo() {
+        return info;
+    }
+    public String getDate() {
+        return date;
     }
 }

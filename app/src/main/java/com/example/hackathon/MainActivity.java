@@ -49,7 +49,7 @@ public class MainActivity extends AppCompatActivity {
         frag1 = new LiveFragment();
         frag2 = new HomeFragment();
         frag3 = new com.example.hackathon.MypageFragment();
-        setFrag(0);
+        setFrag(1);
 
     }
 
