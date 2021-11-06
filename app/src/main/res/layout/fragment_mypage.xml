@@ -20,7 +20,10 @@
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:layout_marginBottom="8dp"
+                android:layout_marginTop="30dp"
                 app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="8dp">
@@ -36,7 +39,7 @@
                         android:layout_height="50dp"
                         android:layout_margin="20dp"
                         android:layout_weight="1"
-                        tools:srcCompat="@drawable/ic_baseline_person_outline_24" />
+                        tools:srcCompat="@tools:sample/avatars" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -45,39 +48,41 @@
                         android:orientation="vertical">
 
                         <TextView
-                            android:id="@+id/findID"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="USER"
                             android:layout_marginTop="10dp"
                             android:layout_marginLeft="10dp"
                             android:textSize="20dp"
+                            android:textColor="@color/black"
                             android:textStyle="bold" />
 
                         <LinearLayout
-                            android:id="@+id/layout"
+                            android:id="@+id/layout1"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:orientation="horizontal">
 
                             <Button
-                                android:id="@+id/findPW"
+                                android:id="@+id/changeinfoButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_margin="10dp"
                                 android:backgroundTint="@color/white"
-                                android:text="아이디 변경"
+                                android:text="정보 변경"
                                 android:textColor="@color/black"
-                                android:textSize="15dp" />
+                                android:textSize="10dp" />
+
 
                             <Button
+                                android:id="@+id/loginButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="비밀번호 변경"
+                                android:text="로그인 관리"
                                 android:backgroundTint="@color/white"
                                 android:layout_margin="10dp"
                                 android:textColor="@color/black"
-                                android:textSize="15dp" />
+                                android:textSize="10dp" />
 
                         </LinearLayout>
 
@@ -87,62 +92,39 @@
 
             </androidx.cardview.widget.CardView>
 
-            <androidx.cardview.widget.CardView
+
+            <Button
+                android:id="@+id/willgoButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="8dp">
+                android:layout_height="60dp"
+                android:layout_margin="20dp"
+                android:backgroundTint="#FFFFFF"
+                android:bottomLeftRadius="12dp"
+                android:bottomRightRadius="12dp"
+                android:elevation="8dp"
+                android:text="견학 예정 회사"
+                android:textSize="20dp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:topLeftRadius="16dp"
+                android:topRightRadius="16dp" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="3"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="15dp"
-                        android:layout_marginLeft="30dp"
-                        android:layout_marginBottom="15dp"
-                        android:text="견학 예정 회사"
-                        android:textSize="20dp"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
-            </androidx.cardview.widget.CardView>
-
-
-            <androidx.cardview.widget.CardView
+            <Button
+                android:id="@+id/wentButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="8dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="3"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="15dp"
-                        android:layout_marginLeft="30dp"
-                        android:layout_marginBottom="15dp"
-                        android:text="견학 갔던 회사"
-                        android:textSize="20dp"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
-            </androidx.cardview.widget.CardView>
+                android:layout_height="60dp"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:backgroundTint="#FFFFFF"
+                android:bottomLeftRadius="12dp"
+                android:bottomRightRadius="12dp"
+                android:elevation="20dp"
+                android:text="견학 갔던 회사"
+                android:textSize="20dp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:topLeftRadius="16dp"
+                android:topRightRadius="16dp" />
 
         </LinearLayout>
 
