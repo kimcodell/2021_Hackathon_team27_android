@@ -38,7 +38,7 @@ public class HomeFragment extends Fragment {
 
         companylist.setAdapter(Adapter);
         if (listViewData.isEmpty()) {
-            getTest();
+            getCompanies();
         }
         companylist.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
@@ -51,7 +51,7 @@ public class HomeFragment extends Fragment {
         return view;
     }
 
-    private void getTest() {
+    private void getCompanies() {
         Call<List<Company>> call = RetrofitClient.getApiService().getCompanies();
 
         call.enqueue(new Callback<List<Company>>() {

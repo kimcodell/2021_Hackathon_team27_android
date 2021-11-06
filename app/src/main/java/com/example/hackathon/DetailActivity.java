@@ -15,6 +15,9 @@ import android.widget.MediaController;
 import android.widget.ProgressBar;
 import android.widget.VideoView;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class DetailActivity extends AppCompatActivity {
 
     //Video URL
@@ -26,7 +29,7 @@ public class DetailActivity extends AppCompatActivity {
 //    myWebView1.loadUrl("http://www.example.com");
 //    myWebView2.loadUrl("http://www.example.com");
 
-
+    List<VideoView> videoViews = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -106,6 +109,7 @@ public class DetailActivity extends AppCompatActivity {
         });
     }
 
-
+    private void getCompanyDetail() {
+    }
 
 }

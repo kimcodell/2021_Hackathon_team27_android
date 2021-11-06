@@ -1,5 +1,6 @@
 package com.example.hackathon.dto;
 
+import android.widget.VideoView;
 import com.google.gson.annotations.SerializedName;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -15,4 +16,8 @@ public class Video {
 
     @SerializedName("video_url")
     private String videoUrl;
+
+//    public static VideoView convert() {
+//        return VideoView()
+//    }
 }
