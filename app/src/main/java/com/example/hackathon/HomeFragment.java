@@ -39,12 +39,19 @@ public class HomeFragment extends Fragment {
         view = inflater.inflate(R.layout.fragment_home,container, false);
 
         getTest();
+
         companylist = (ListView) view.findViewById(R.id.companylist);
 
         Adapter = new CompanyListAdapter_Home(getContext(),listViewData);
 
-
-
+        companylist.setAdapter(Adapter);
+        companylist.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long l) {
+                Intent intent = new Intent(getActivity(), DetailActivity.class);
+                startActivity(intent);
+            }
+        });
 
         return view;
     }
@@ -57,14 +64,6 @@ public class HomeFragment extends Fragment {
             public void onResponse(Call<List<CompanyDto>> call, Response<List<CompanyDto>> response) {
                 Log.d("connection test:", response.body().toString());
                 listViewData.addAll(response.body());
-                companylist.setAdapter(Adapter);
-                companylist.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-                    @Override
-                    public void onItemClick(AdapterView<?> parent, View view, int position, long l) {
-                        Intent intent = new Intent(getActivity(), DetailActivity.class);
-                        startActivity(intent);
-                    }
-                });
             }
 
             @Override
