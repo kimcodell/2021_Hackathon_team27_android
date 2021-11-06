@@ -16,6 +16,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import com.example.hackathon.dto.CompanyDto;
 import com.example.hackathon.retrofit.RetrofitClient;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
@@ -29,7 +30,7 @@ import java.io.IOException;
 public class HomeFragment extends Fragment {
     private View view;
     ListView companylist;
-    ArrayList<ListItemDetail_Home> listViewData;
+    List<CompanyDto> listViewData = new ArrayList<>();
     private  CompanyListAdapter_Home Adapter;
 
     @Nullable
@@ -37,42 +38,37 @@ public class HomeFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         view = inflater.inflate(R.layout.fragment_home,container, false);
 
-        listViewData = new ArrayList<>();
-        listViewData.add(new ListItemDetail_Home("네이버", "안드로이드", "판교에 위치, 견학 환영","2021/11/06"));
-        listViewData.add(new ListItemDetail_Home("카카오", "안드로이드", "판교에 위치, 견학 환영","2021/11/06"));
-        listViewData.add(new ListItemDetail_Home("타다", "안드로이드", "판교에 위치, 견학 환영","2021/11/06"));
-
-        companylist = (ListView) view.findViewById(R.id.companylist);
-        Adapter = new CompanyListAdapter_Home(getContext(),listViewData);
-        companylist.setAdapter(Adapter);
-        companylist.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(AdapterView<?> parent, View view, int position, long l) {
-                Intent intent = new Intent(getActivity(), DetailActivity.class);
-                startActivity(intent);
-            }
-        });
-
         getTest();
+        companylist = (ListView) view.findViewById(R.id.companylist);
+
+        Adapter = new CompanyListAdapter_Home(getContext(),listViewData);
+
+
+
 
         return view;
     }
 
     private void getTest() {
-        Call<ResponseBody> call = RetrofitClient.getApiService().getConnectionTest();
+        Call<List<CompanyDto>> call = RetrofitClient.getApiService().getCompanies();
 
-        call.enqueue(new Callback<ResponseBody>() {
+        call.enqueue(new Callback<List<CompanyDto>>() {
             @Override
-            public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
-                try {
-                    Log.d("connection test:", response.body().string());
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
+            public void onResponse(Call<List<CompanyDto>> call, Response<List<CompanyDto>> response) {
+                Log.d("connection test:", response.body().toString());
+                listViewData.addAll(response.body());
+                companylist.setAdapter(Adapter);
+                companylist.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+                    @Override
+                    public void onItemClick(AdapterView<?> parent, View view, int position, long l) {
+                        Intent intent = new Intent(getActivity(), DetailActivity.class);
+                        startActivity(intent);
+                    }
+                });
             }
 
             @Override
-            public void onFailure(Call<ResponseBody> call, Throwable t) {
+            public void onFailure(Call<List<CompanyDto>> call, Throwable t) {
                 Log.d("connection test:", "failed");
                 t.printStackTrace();
             }

@@ -6,6 +6,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.TextView;
+import com.example.hackathon.dto.CompanyDto;
+import lombok.AllArgsConstructor;
+import lombok.Data;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +16,7 @@ import java.util.List;
 public class CompanyListAdapter_Home extends ArrayAdapter {
 
     private Context context;
-    private List list;
+    private List<CompanyDto> list;
 
     class ViewHolder {
         public TextView companyName;
@@ -22,7 +25,7 @@ public class CompanyListAdapter_Home extends ArrayAdapter {
         public TextView date;
     }
 
-    public CompanyListAdapter_Home(Context context, ArrayList list) {
+    public CompanyListAdapter_Home(Context context, List list) {
         super(context,0,list);
         this.context = context;
         this.list = list;
@@ -42,11 +45,11 @@ public class CompanyListAdapter_Home extends ArrayAdapter {
         viewHolder.date = (TextView)convertview.findViewById(R.id.date);
 
 
-        final ListItemDetail_Home data = (ListItemDetail_Home)list.get(position);
-        viewHolder.companyName.setText(data.getCompanyName());
-        viewHolder.jobField.setText(data.getJobField());
-        viewHolder.info.setText(data.getInfo());
-        viewHolder.date.setText(data.getDate());
+        final CompanyDto data = list.get(position);
+        viewHolder.companyName.setText(data.getName());
+        viewHolder.jobField.setText(data.getLogoUrl());
+        viewHolder.info.setText(data.getExplanation());
+        viewHolder.date.setText(data.getHasVisit().toString());
 
         return convertview;
 
