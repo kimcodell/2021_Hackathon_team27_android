@@ -38,7 +38,9 @@ public class HomeFragment extends Fragment {
         view = inflater.inflate(R.layout.fragment_home,container, false);
 
         listViewData = new ArrayList<>();
-        listViewData.add(new ListItemDetail_Home("네이버", "안드로이드", "판교에 위치, 견학 환영","20201/11/06"));
+        listViewData.add(new ListItemDetail_Home("네이버", "안드로이드", "판교에 위치, 견학 환영","2021/11/06"));
+        listViewData.add(new ListItemDetail_Home("카카오", "안드로이드", "판교에 위치, 견학 환영","2021/11/06"));
+        listViewData.add(new ListItemDetail_Home("타다", "안드로이드", "판교에 위치, 견학 환영","2021/11/06"));
 
         companylist = (ListView) view.findViewById(R.id.companylist);
         Adapter = new CompanyListAdapter_Home(getContext(),listViewData);

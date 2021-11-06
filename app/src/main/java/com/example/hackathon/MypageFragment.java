@@ -17,14 +17,15 @@ public class MypageFragment extends Fragment {
     private View view;
     Button findid;
     Button findpw;
-    ViewGroup layout;
+    Button future;
+    Button past;
 
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         view = inflater.inflate(R.layout.fragment_mypage,container, false);
-        findid = view.findViewById(R.id.findID);
+        findid = view.findViewById(R.id.changeinfoButton);
 
         findid.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -33,8 +34,7 @@ public class MypageFragment extends Fragment {
                 startActivity(intent);
             }
         });
-
-        findpw = view.findViewById(R.id.findPW);
+        findpw = view.findViewById(R.id.loginButton);
 
         findpw.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -44,8 +44,8 @@ public class MypageFragment extends Fragment {
             }
         });
 
-        layout = (ViewGroup) view.findViewById(R.id.layout);
-        layout.setOnClickListener(new View.OnClickListener() {
+        future = view.findViewById(R.id.willgoButton);
+        future.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent= new Intent(getActivity(), Test.class);
@@ -53,6 +53,14 @@ public class MypageFragment extends Fragment {
             }
         });
 
+        past = view.findViewById(R.id.wentButton);
+        past.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent= new Intent(getActivity(), Test.class);
+                startActivity(intent);
+            }
+        });
 
 
 
