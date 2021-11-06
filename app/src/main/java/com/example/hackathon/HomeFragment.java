@@ -3,6 +3,7 @@ package com.example.hackathon;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,9 +16,15 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import com.example.hackathon.retrofit.RetrofitClient;
+import okhttp3.ResponseBody;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.io.IOException;
 
 public class HomeFragment extends Fragment {
     private View view;
@@ -43,6 +50,30 @@ public class HomeFragment extends Fragment {
                 startActivity(intent);
             }
         });
+
+        getTest();
+
         return view;
+    }
+
+    private void getTest() {
+        Call<ResponseBody> call = RetrofitClient.getApiService().getConnectionTest();
+
+        call.enqueue(new Callback<ResponseBody>() {
+            @Override
+            public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+                try {
+                    Log.d("connection test:", response.body().string());
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ResponseBody> call, Throwable t) {
+                Log.d("connection test:", "failed");
+                t.printStackTrace();
+            }
+        });
     }
 }
