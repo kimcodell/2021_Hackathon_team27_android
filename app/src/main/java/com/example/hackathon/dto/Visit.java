@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 
 import java.time.Instant;
+import java.util.Date;
 
 @Data
 @AllArgsConstructor
@@ -13,7 +14,7 @@ public class Visit {
     private Integer visitId;
 
     @SerializedName("start_at")
-    private Instant startAt;
+    private Date startAt;
 
     private String detail;
 

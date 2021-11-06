@@ -1,5 +1,6 @@
 package com.example.hackathon;
 
+import android.util.Log;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 
@@ -14,6 +15,13 @@ import android.widget.LinearLayout;
 import android.widget.MediaController;
 import android.widget.ProgressBar;
 import android.widget.VideoView;
+import com.example.hackathon.dto.Company;
+import com.example.hackathon.dto.CompanyDetail;
+import com.example.hackathon.retrofit.RetrofitClient;
+import com.example.hackathon.util.Status;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,6 +43,10 @@ public class DetailActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detail);
+
+        Bundle bundle = getIntent().getExtras();
+        Integer companyId = Integer.valueOf(bundle.getString("company_id"));
+        getCompanyDetail(companyId);
 
         ProgressBar progressBar1;
         ProgressBar progressBar2;
@@ -103,13 +115,28 @@ public class DetailActivity extends AppCompatActivity {
         back.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(DetailActivity.this, ListItemDetail_Home.class);
+                Intent intent = new Intent(DetailActivity.this, MainActivity.class);
                 startActivity(intent);
             }
         });
     }
 
-    private void getCompanyDetail() {
+    private void getCompanyDetail(Integer companyId) {
+        Call<CompanyDetail> call = RetrofitClient.getApiService().getCompany(companyId, Status.getUserId());
+
+        call.enqueue(new Callback<CompanyDetail>() {
+            @Override
+            public void onResponse(Call<CompanyDetail> call, Response<CompanyDetail> response) {
+                Log.d("connection test:", response.body().toString());
+
+            }
+
+            @Override
+            public void onFailure(Call<CompanyDetail> call, Throwable t) {
+                Log.d("connection test:", "failed");
+                t.printStackTrace();
+            }
+        });
     }
 
 }

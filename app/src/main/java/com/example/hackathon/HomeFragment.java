@@ -44,6 +44,9 @@ public class HomeFragment extends Fragment {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long l) {
                 Intent intent = new Intent(getActivity(), DetailActivity.class);
+                Bundle bundle = new Bundle();
+                bundle.putString("company_id", String.valueOf(position));
+                intent.putExtras(bundle);
                 startActivity(intent);
             }
         });

@@ -20,8 +20,8 @@ public interface RetrofitAPI {
     @GET("/company/list")
     Call<List<Company>> getCompanies();
 
-    @GET("/compangy/{id}/{user_id}")
-    Call<List<CompanyDetail>> getCompany(@Path("id") Integer companyId, @Path("user_id") Integer userId);
+    @GET("/company/{id}/{user_id}")
+    Call<CompanyDetail> getCompany(@Path("id") Integer companyId, @Path("user_id") Integer userId);
 
     @GET("/reservation/list/{user_id}")
     Call<Reservation> getReservation(@Path("user_id") Integer userId);
