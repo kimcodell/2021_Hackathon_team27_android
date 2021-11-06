@@ -1,6 +1,5 @@
 package com.example.hackathon;
 
-import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -12,21 +11,19 @@ import android.widget.*;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import com.example.hackathon.dto.CompanyDto;
+import com.example.hackathon.dto.Company;
 import com.example.hackathon.retrofit.RetrofitClient;
-import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.io.IOException;
 
 public class HomeFragment extends Fragment {
     private View view;
     ListView companylist;
-    List<CompanyDto> listViewData = new ArrayList<>();
+    List<Company> listViewData = new ArrayList<>();
     private  CompanyListAdapter_Home Adapter;
 
     @Nullable
@@ -55,17 +52,17 @@ public class HomeFragment extends Fragment {
     }
 
     private void getTest() {
-        Call<List<CompanyDto>> call = RetrofitClient.getApiService().getCompanies();
+        Call<List<Company>> call = RetrofitClient.getApiService().getCompanies();
 
-        call.enqueue(new Callback<List<CompanyDto>>() {
+        call.enqueue(new Callback<List<Company>>() {
             @Override
-            public void onResponse(Call<List<CompanyDto>> call, Response<List<CompanyDto>> response) {
+            public void onResponse(Call<List<Company>> call, Response<List<Company>> response) {
                 Log.d("connection test:", response.body().toString());
                 Adapter.addAll(response.body());
             }
 
             @Override
-            public void onFailure(Call<List<CompanyDto>> call, Throwable t) {
+            public void onFailure(Call<List<Company>> call, Throwable t) {
                 Log.d("connection test:", "failed");
                 t.printStackTrace();
             }

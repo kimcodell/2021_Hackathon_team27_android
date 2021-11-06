@@ -6,17 +6,14 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.TextView;
-import com.example.hackathon.dto.CompanyDto;
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import com.example.hackathon.dto.Company;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class CompanyListAdapter_Home extends ArrayAdapter {
 
     private Context context;
-    private List<CompanyDto> list;
+    private List<Company> list;
 
     class ViewHolder {
         public TextView companyName;
@@ -45,7 +42,7 @@ public class CompanyListAdapter_Home extends ArrayAdapter {
         viewHolder.date = (TextView)convertview.findViewById(R.id.date);
 
 
-        final CompanyDto data = list.get(position);
+        final Company data = list.get(position);
         viewHolder.companyName.setText(data.getName());
         viewHolder.jobField.setText(data.getLogoUrl());
         viewHolder.info.setText(data.getExplanation());
