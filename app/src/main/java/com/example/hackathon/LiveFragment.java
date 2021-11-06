@@ -35,6 +35,16 @@ public class LiveFragment extends Fragment {
             }
         });
 
+        video2 = (VideoView) view.findViewById(R.id.videoView1);
+        Uri uri2 = Uri.parse("http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4");
+        video2.setVideoURI(uri2);
+        video2.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
+            @Override
+            public void onPrepared(MediaPlayer mp) {
+                mp.start();
+            }
+        });
+
 
         return view;
     }

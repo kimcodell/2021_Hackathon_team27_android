@@ -10,7 +10,7 @@ import android.widget.VideoView;
 public class DetailActivity extends AppCompatActivity {
 
     //Video URL
-    String videoUrl = "https://youtu.be/OARoK7th7t0";
+    String videoUrl = "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
