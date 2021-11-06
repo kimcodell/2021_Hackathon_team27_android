@@ -48,7 +48,7 @@ public class MypageFragment extends Fragment {
         future.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent= new Intent(getActivity(), Test.class);
+                Intent intent= new Intent(getActivity(), MyCompany.class);
                 startActivity(intent);
             }
         });
@@ -57,7 +57,7 @@ public class MypageFragment extends Fragment {
         past.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent= new Intent(getActivity(), Test.class);
+                Intent intent= new Intent(getActivity(), MyCompany.class);
                 startActivity(intent);
             }
         });

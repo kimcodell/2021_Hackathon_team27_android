@@ -41,7 +41,7 @@ public class MainActivity extends AppCompatActivity {
                     case R.id.action_mypage:
                         setFrag(2);
                         break;
-
+                    default: break;
                 }
                 return true;
             }
