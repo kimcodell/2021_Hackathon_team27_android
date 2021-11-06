@@ -44,18 +44,6 @@ public class MypageFragment extends Fragment {
             }
         });
 
-        layout = (ViewGroup) view.findViewById(R.id.layout);
-        layout.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent= new Intent(getActivity(), Test.class);
-                startActivity(intent);
-            }
-        });
-
-
-
-
         return view;
     }
 }
