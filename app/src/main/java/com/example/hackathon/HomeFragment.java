@@ -7,11 +7,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.Button;
-import android.widget.ListAdapter;
-import android.widget.ListView;
-import android.widget.Toast;
+import android.widget.*;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -38,13 +34,15 @@ public class HomeFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         view = inflater.inflate(R.layout.fragment_home,container, false);
 
-        getTest();
 
         companylist = (ListView) view.findViewById(R.id.companylist);
 
         Adapter = new CompanyListAdapter_Home(getContext(),listViewData);
 
         companylist.setAdapter(Adapter);
+        if (listViewData.isEmpty()) {
+            getTest();
+        }
         companylist.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long l) {
@@ -63,7 +61,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onResponse(Call<List<CompanyDto>> call, Response<List<CompanyDto>> response) {
                 Log.d("connection test:", response.body().toString());
-                listViewData.addAll(response.body());
+                Adapter.addAll(response.body());
             }
 
             @Override
